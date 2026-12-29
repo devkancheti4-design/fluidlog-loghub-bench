@@ -1,0 +1,10 @@
+Apache raw 5135876 | fluidlog 103221 c=1.83 s 76MB d=0.01 s 31MB exact | fluidlog-max 103221 c=1.84 s | zstd19 177661 c=1.01 s 92MB d=0.00 s 8MB exact | Denum 88420 c=1.35 s 43MB roundtrip=LOSSY:53931lines
+Linux raw 2349686 | fluidlog 85535 c=0.90 s 60MB d=0.01 s 33MB exact | fluidlog-max 85535 c=0.88 s | zstd19 119960 c=0.50 s 56MB d=0.00 s 5MB exact | Denum 77784 c=0.44 s 28MB roundtrip=no-output
+Proxifier raw 2541814 | fluidlog 94136 c=1.16 s 76MB d=0.01 s 33MB exact | fluidlog-max 94136 c=1.16 s | zstd19 120984 c=0.48 s 56MB d=0.00 s 5MB exact | Denum 95204 c=0.41 s 26MB roundtrip=no-output
+Mac raw 16879552 | fluidlog 391934 c=3.43 s 193MB d=0.04 s 64MB exact | fluidlog-max 391934 c=6.02 s | zstd19 629289 c=5.11 s 118MB d=0.01 s 20MB exact | Denum 426928 c=2.23 s 119MB roundtrip=no-output
+HealthApp raw 23529930 | fluidlog 532607 c=10.14 s 220MB d=0.14 s 68MB exact | fluidlog-max 532607 c=25.82 s | zstd19 1434208 c=8.92 s 127MB d=0.01 s 28MB exact | Denum 534004 c=2.23 s 182MB roundtrip=no-output
+HPC raw 33553503 | fluidlog 765365 c=2.71 s 185MB d=0.13 s 94MB exact | fluidlog-max 752124 c=8.06 s | zstd19 1971337 c=7.98 s 137MB d=0.02 s 37MB exact | Denum 756064 c=1.64 s 275MB roundtrip=no-output
+Hadoop raw 48595595 | fluidlog 646839 c=5.20 s 362MB d=0.11 s 146MB exact | fluidlog-max 646839 c=14.12 s | zstd19 1114462 c=10.72 s 166MB d=0.02 s 51MB exact | Denum 597992 c=3.01 s 290MB roundtrip=no-output
+Android raw 192270829 | fluidlog 5322786 c=10.98 s 754MB d=0.57 s 480MB exact | fluidlog-max 5322786 c=55.29 s | zstd19 7884350 c=36.01 s 519MB d=0.35 s 133MB exact | Denum 5956764 c=8.15 s 1170MB roundtrip=no-output
+BGL raw 743185031 | fluidlog 17651103 c=20.56 s 2314MB d=6.09 s 1742MB exact | fluidlog-max 17502924 c=103.15 s | zstd19 33495805 c=41.34 s 1863MB d=1.60 s 133MB exact | Denum 18095268 c=26.73 s 4004MB roundtrip=no-output
+HDFS raw 536870860 | fluidlog 25248617 c=24.15 s 2130MB d=2.83 s 1986MB exact | fluidlog-max 25077514 c=132.21 s | zstd19 33842378 c=43.51 s 1322MB d=0.76 s 133MB exact | Denum 21889196 c=22.29 s 3209MB roundtrip=no-output

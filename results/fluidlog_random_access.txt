@@ -1,0 +1,10 @@
+Apache fluidlog=103269 comp(s,MB)=  dec=[exact ] random10 ok=10 bad=0 avg=.019s chunk:whole
+Linux fluidlog=85583 comp(s,MB)=  dec=[exact ] random10 ok=10 bad=0 avg=.015s chunk:whole
+Proxifier fluidlog=94184 comp(s,MB)=  dec=[exact ] random10 ok=10 bad=0 avg=.015s chunk:whole
+Mac fluidlog=391982 comp(s,MB)=  dec=[exact ] random10 ok=10 bad=0 avg=.047s chunk:whole
+HealthApp fluidlog=532655 comp(s,MB)=  dec=[exact ] random10 ok=10 bad=0 avg=.142s chunk:whole
+HPC fluidlog=765413 comp(s,MB)=  dec=[exact ] random10 ok=10 bad=0 avg=.129s chunk:whole
+Hadoop fluidlog=646887 comp(s,MB)=  dec=[exact ] random10 ok=10 bad=0 avg=.112s chunk:whole
+Android fluidlog=5322834 comp(s,MB)=  dec=[exact ] random10 ok=10 bad=0 avg=.524s chunk:k=3
+BGL fluidlog=16985800 comp(s,MB)=  dec=[exact ] random10 ok=10 bad=0 avg=.243s chunk:k=5
+HDFS fluidlog=25248665 comp(s,MB)=  dec=[exact ] random10 ok=10 bad=0 avg=2.064s chunk:k=3
