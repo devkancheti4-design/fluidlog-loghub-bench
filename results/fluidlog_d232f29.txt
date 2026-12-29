@@ -1,0 +1,12 @@
+# fluidlog commit d232f29 (code identical in 1013ef0). size, compress time, peak RAM, decompress time, peak RAM, exact restore, 10 random 3-line reads
+# Rows for files under 16 MB were timed before the small-file split fix, which adds up to 1 s (Mac 1.38 s -> 2.26 s); sizes are unchanged by it.
+Linux fluidlog=74257 comp=0.68s 124MB dec=0.01s 9MB restore=exact random=10/10
+Proxifier fluidlog=89073 comp=0.66s 120MB dec=0.01s 11MB restore=exact random=10/10
+Mac fluidlog=286333 comp=1.38s 213MB dec=0.06s 47MB restore=exact random=10/10
+HealthApp fluidlog=532655 comp=9.95s 262MB dec=0.12s 69MB restore=exact random=10/10
+HPC fluidlog=752853 comp=3.43s 248MB dec=0.12s 95MB restore=exact random=10/10
+Hadoop fluidlog=492009 comp=2.51s 360MB dec=0.12s 111MB restore=exact random=10/10
+Android fluidlog=3713029 comp=41.18s 2613MB dec=0.79s 583MB restore=exact random=10/10
+BGL fluidlog=16242699 comp=76.34s 2153MB dec=4.27s 483MB restore=exact random=10/10
+HDFS fluidlog=20204349 comp=266.74s 2905MB dec=1.55s 1105MB restore=exact random=10/10
+Apache fluidlog=90369 comp=1.10s restore=exact   (re-run after the small-file split fix; the full row above was 91033 before it)

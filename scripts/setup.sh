@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the competitors exactly as benchmarked. Needs: clang/g++, pcre2 and 7zz (Homebrew: brew install pcre2 sevenzip zstd),
+# Build the competitors exactly as benchmarked. Needs: clang/g++, pcre2 and 7zz (Homebrew: brew install pcre2 sevenzip zstd libarchive),
 # Python 3.14 (Denum package) and Python 3.11 (LogShrink: 3.14's built-in 'compression' module hides LogShrink's folder).
 set -e; : "${ROOT:?set ROOT}"; mkdir -p $ROOT && cd $ROOT
 git clone -q https://github.com/gaiusyu/Denum.git && git -C Denum checkout -q a3a6975
@@ -13,6 +13,12 @@ python3 -m venv venv && ./venv/bin/pip install -q pyppmd regex pandas
 (cd LogShrink/python_compression/parser && make -s)
 python3.11 -m venv venv311 && ./venv311/bin/pip install -q textdistance tqdm projects regex scikit-learn python-Levenshtein hdbscan scipy "pandas==1.5.3" "numpy<2"
 mkdir -p bin && ln -sf "$(command -v 7zz)" bin/7z
+# DeLog: its Linux code writes temp files to /dev/shm, which macOS lacks; copies point it at a local folder (no other changes)
+git clone -q https://github.com/gaiusyu/Delog.git && git -C Delog checkout -q cc23df0 && mkdir -p shm
+LA=$(brew --prefix libarchive)
+(cd Delog && sed "s#/dev/shm#$ROOT/shm#g" compressor.cpp > compressor_mac.cpp && sed "s#/dev/shm#$ROOT/shm#g" decompressor.cpp > decompressor_mac.cpp \
+  && c++ -std=c++17 -O3 -o Delog_compress compressor_mac.cpp -I/opt/homebrew/include -I$LA/include -L/opt/homebrew/lib -L$LA/lib -lpcre2-8 -pthread -larchive \
+  && c++ -std=c++17 -O2 -o decompress decompressor_mac.cpp -I$LA/include -L$LA/lib -pthread -larchive)
 # fluidlog at the benchmarked commit
-git clone -q https://github.com/devkancheti4-design/fluidcompressor.git && git -C fluidcompressor checkout -q 09842cd && (cd fluidcompressor && ./build_fast.sh)
+git clone -q https://github.com/devkancheti4-design/fluidcompressor.git && git -C fluidcompressor checkout -q 1013ef0 && (cd fluidcompressor && ./build_fast.sh)
 echo "export ROOT=$ROOT FLUIDLOG=$ROOT/fluidcompressor/fluidlog"

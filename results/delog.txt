@@ -1,0 +1,10 @@
+Apache DeLog=85876 restore=exact
+Linux DeLog=77400 restore=exact
+Proxifier DeLog=81892 restore=exact
+Mac DeLog=362808 restore=exact
+HealthApp DeLog=441956 restore=exact
+HPC DeLog=751356 restore=exact
+Hadoop DeLog=611684 restore=exact
+Android DeLog=6490388 restore=exact
+BGL DeLog=13983764 restore=not checked (disk space)
+HDFS DeLog=19070428 restore=not checked (disk space)
