@@ -68,3 +68,20 @@ These are ratios reported in the Denum (ASE 2024) and LogShrink (ICSE 2024) pape
 - **Data:** Loghub, Zenodo record 8196385. Multi-file datasets are joined in sorted file order.
 
 The scripts are in `scripts/`. Set `ROOT` and `FLUIDLOG` before running them.
+
+## Reproduce
+
+```bash
+export ROOT=$HOME/loghub-bench
+scripts/setup.sh      # clones and builds Denum (a3a6975), LogShrink (59ce494), fluidlog (09842cd); makes both Python envs
+scripts/data.sh       # downloads the 10 datasets from Zenodo 8196385 and checks them against SHA256SUMS
+export FLUIDLOG=$ROOT/fluidcompressor/fluidlog
+scripts/accbench.sh   # fluidlog: size, exact restore, 10 random line reads per dataset
+scripts/bench.sh      # fluidlog, zstd -19, Denum (+ Denum's own round trip where it has one)
+scripts/lsbench.sh    # LogShrink
+```
+
+- **Inputs:** `SHA256SUMS` pins every input file. BGL and Apache were checked against the Zenodo originals.
+- **Determinism:** fluidlog output is byte-identical across runs (checked twice each on Mac and BGL). Sizes do not depend on thread count or machine. Times do.
+- **Build used in each file:** `results/fluidlog_random_access.txt` was made with commit 09842cd, the build in the table above. `results/denum_zstd_fluidlog_old.txt` was made with the build just before random access, which has no 48-byte index and does not pick chunk sizes. Its Denum and zstd numbers are the ones used here.
+- **Not reproducible to the byte:** wall-clock times, and LogShrink, whose sampling step may not be seeded.
